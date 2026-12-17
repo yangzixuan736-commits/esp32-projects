@@ -1,0 +1,405 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ESP32 项目总目录 · 中文原理手册</title>
+<style>
+:root{--ink:#102d32;--green:#006758;--muted:#506265;--rule:#d8e3df;--bg:#f6f8f5}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1240px;margin:auto;display:grid;grid-template-columns:286px minmax(0,1fr);gap:42px;padding:0 34px 70px}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:4px}
+aside{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;border-right:1px solid var(--rule);padding:26px 20px 20px 0}
+.logo{font-size:21px;font-weight:760;text-decoration:none}
+.logo b{font:700 16px monospace;padding:5px 8px;color:white;background:var(--green);border-radius:5px}
+input{font:inherit;width:100%;padding:6px 12px;margin:20px 0 10px;border-radius:7px;border:1px solid #b3c9c3}
+nav a{display:block;color:var(--ink);text-decoration:none;padding:6px 9px;font-size:15px;border-radius:6px}
+nav a:hover,nav a[aria-current]{background:#dceee8;color:#005549}nav a[aria-current]{font-weight:bold}
+nav span{font:600 13px monospace;color:var(--green);margin-right:12px}
+section{padding-top:44px;min-width:0}
+.eyebrow,small{color:var(--muted);letter-spacing:.06em;font-size:14px}h1{font-size:clamp(26px,3vw,38px);line-height:1.3;margin:.4em 0 .55em}h2{margin:28px 0 14px;font-size:22px}
+p{margin:12px 0}ol{padding-left:26px}li{padding-left:6px;margin-bottom:15px}li::marker{color:var(--green);font-weight:bold}
+.route{background:#133f42;color:white;border-radius:10px;padding:17px 23px;margin:22px 0}
+.box{border-left:4px solid #d18735;background:#fffaef;padding:4px 19px;margin:22px 0}
+code{background:#e8eee9;color:#124744;border-radius:4px;padding:.13em .32em;font: .92em ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0 30px}.actions a{font-size:15px;border:1px solid #adc7bf;padding:6px 14px;border-radius:6px;text-decoration:none}
+.actions a:first-child{background:var(--green);color:#fff}
+footer{padding-top:18px;border-top:1px solid var(--rule);color:var(--muted);font-size:14px}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.links a{border-top:1px solid var(--rule);padding:13px 0;text-decoration:none}.links small{display:block;letter-spacing:0}.links a:hover{text-decoration:underline}
+[hidden]{display:none!important}
+@media(max-width:790px){main{display:block;padding:0 18px 50px}aside{position:static;height:auto;border-right:none;border-bottom:1px solid var(--rule);padding:16px 0 8px}input{margin:12px 0 6px}nav{max-height:135px;overflow:auto}section{padding-top:22px}.links{grid-template-columns:1fr}}
+@media print{main{display:block;padding:0}aside,.actions{display:none}article[hidden],.links .entry[hidden]{display:block!important}article{break-before:page}body{font-size:11pt}.route{color:var(--ink);border:1px solid var(--rule)}}
+
+.links .entry{display:flex;gap:8px;align-items:center;border-top:1px solid var(--rule)}
+.links .entry a{border:0}
+.links .repo{flex:1;min-width:0}
+.links .read{background:#e1eee8;padding:6px 10px;font-size:14px;font-weight:600;border-radius:6px;white-space:nowrap}
+.links .read:hover{color:#fff;background:var(--green);text-decoration:none}
+.links .repo:hover b{text-decoration:underline}
+.links .repo:hover{text-decoration:none}
+a:focus-visible,input:focus-visible{outline:3px solid #b4560d;outline-offset:3px}
+@media(max-width:1060px){.links{grid-template-columns:1fr}}
+@media(max-width:520px){.links .entry{gap:4px}.links b{font-size:15px}.links .read{padding:6px}}
+</style></head><body><main><aside>
+<a class="logo" href="#start"><b>ESP32</b> 原理手册</a>
+<input type="search" id="q" aria-label="检索项目" placeholder="查编号、器材或功能">
+<nav aria-label="原理章节"><a href="#P01" data-find="五颗 WS2812B手机选色 → 网页校验参数 → 计算每颗灯的亮度 → WS2812B 灯带esp32-p01-ambient-light选色、调光、呼吸和追逐灯效"><span>P01</span>五灯氛围灯</a><a href="#P02" data-find="DS18B20、蜂鸣器DS18B20 测温 → 校验读数 → 比较报警与解除阈值 → 数码管和蜂鸣器esp32-p02-thermometer设置阈值，查看温度和报警状态"><span>P02</span>室温计与高温提醒</a><a href="#P03" data-find="Wi-Fi、数码管、蜂鸣器网络时间服务器 → 系统时钟 → 每分钟判断一次 → 显示时间与报时esp32-p03-ntp-clockNTP 对时、闹钟和整点报时"><span>P03</span>联网电子时钟</a><a href="#P04" data-find="温度探头、电机和驱动温度读数 → 判断启停 → 计算占空比 → 驱动器调节风扇esp32-p04-auto-fan自动起转、调速与异常停机"><span>P04</span>自动调速风扇</a><a href="#P05" data-find="按键、彩灯、蜂鸣器随机等待 → 亮灯计时 → 读取两个按键 → 判断抢跑、胜负或平局esp32-p05-reaction-duel随机亮灯，计时并判定抢跑"><span>P05</span>双人反应赛</a><a href="#P06" data-find="四个按键、蓝牙电脑按键消抖 → 选择翻页或音乐模式 → 蓝牙发送按下和松开报告esp32-p06-ble-remotePPT 翻页、切歌和调音量"><span>P06</span>蓝牙遥控器</a><a href="#P07" data-find="核心板、已有无线网络已连接的 Wi-Fi → 读取 RSSI → 保存最近五次读数 → 串口和灯光提示esp32-p07-wifi-signal用串口比较实时信号和五次平均值"><span>P07</span>Wi-Fi 信号表</a><a href="#P08" data-find="USB、Python、可选灯和按键电脑采样 → USB 串口传输 → ESP32 校验 → 手机浏览器显示esp32-p08-pc-monitor电脑负载、手机面板和高负载提醒"><span>P08</span>电脑性能监视器</a><a href="#P09" data-find="按键、无源蜂鸣器按键或旋律表 → 查出音高和时长 → 蜂鸣器发声、数码管显示音级esp32-p09-mini-piano弹奏四个音，重播内置旋律"><span>P09</span>四键小钢琴</a><a href="#P10" data-find="按键、数码管、蜂鸣器按键设置 → 计算已过时间 → 切换专注与休息 → 显示和提示音esp32-p10-pomodoro专注与休息轮换，支持暂停和调时"><span>P10</span>番茄工作钟</a><a href="#P11" data-find="灯、风扇、低压继电器手机选择场景 → 拆分指令 → 控制灯、风扇与带定时的辅助输出esp32-p11-smart-home三种场景和独立通道"><span>P11</span>智能家居控制器</a><a href="#P12" data-find="核心板、2.4 GHz 上游网络手机连入 ESP32 热点 → 转换地址和端口 → 上游 Wi-Fi → 外网esp32-p12-wifi-router自建热点，用 NAPT 转发 IPv4 流量"><span>P12</span>Wi-Fi 中继路由器</a><a href="#P13" data-find="INMP441、MAX98357A、扬声器、电脑按键录音 → I²S 采样 → USB 传给电脑 → 分块回传 → 扬声器播放esp32-p13-voice-assistant离线试音，选配云端中文问答"><span>P13</span>按键语音助手</a><a href="#P14" data-find="Wi-Fi、可选 SSD1306经纬度与网络时间 → HTTPS 获取预报 → 校验数据 → 串口或屏幕显示esp32-p14-weather-station读取指定地点的天气与降雨概率"><span>P14</span>三天天气站</a><a href="#P15" data-find="土壤探头、浮球、泵、继电器土壤读数与水位 → 标定和稳定性判断 → 检查用量 → 短时驱动水泵esp32-p15-irrigation两点标定、缺水停泵和用量限制"><span>P15</span>自动浇水站</a><a href="#P16" data-find="底盘、双电机、DRV8833、电源手机按住方向键 → 定期更新指令 → 分别驱动两轮 → 超时停车esp32-p16-rover按住行驶，松手或断连停车"><span>P16</span>手机遥控小车</a><a href="#P17" data-find="PMS5003、可选 SSD1306PMS5003 串口数据 → 找到帧头 → 校验完整性 → 显示三组颗粒物浓度esp32-p17-air-monitor校验并显示三种粒径的颗粒物浓度"><span>P17</span>颗粒物监测仪</a><a href="#P18" data-find="SSD1306、按键按键操作与时间流逝 → 更新宠物状态 → 绘制像素画面 → OLED 显示esp32-p18-pixel-pet喂食、睡觉和接星星小游戏"><span>P18</span>电子宠物「芽团」</a><a href="#P19" data-find="FAT32 microSD 卡、SPI 卡座浏览器上传 → 临时文件 → 核对长度与 CRC32 → 移入共享目录esp32-p19-sd-drive浏览、上传、下载和校验文件"><span>P19</span>无线文件盘</a><a href="#P20" data-find="SIM7600、SIM 卡、天线和独立供电手机连入热点 → ESP32 转发 → 串口 PPP 链路 → SIM7600 接入蜂窝网络esp32-p20-lte-hotspotPPP 拨号和 Wi-Fi 网络共享"><span>P20</span>4G 随身热点</a><a href="#P21" data-find="时钟、温度探头、风扇、灯、红外本地传感器与联网预报 → 更新共享状态 → 时钟、温控和手机面板esp32-p21-desk-assistant一套程序整合温控、天气、闹钟与遥控"><span>P21</span>多功能桌面助手</a><a href="#P22" data-find="旧手机、DS18B20、灯、风扇、蜂鸣器旧手机打开网页 → 发送控制指令 → 板端执行 → 页面刷新温度曲线esp32-p22-phone-panel本地触摸界面和实时温度曲线"><span>P22</span>旧手机控制台</a><a href="#P23" data-find="NEC 遥控器、接收头、彩灯红外接收头 → 解码 NEC 信号 → 查找已学习的按键 → 切换灯光esp32-p23-ir-lamp学习五个按键，断电保存映射"><span>P23</span>红外遥控灯</a><a href="#P24" data-find="DS18B20、microSD 卡读取温度 → 生成时间和状态字段 → 追加 CSV → 检查写卡结果esp32-p24-temperature-logger每分钟追加 CSV，可选联网校时"><span>P24</span>温度记录仪</a></nav><small id="empty" hidden>没有匹配项目，换个关键词试试。</small></aside><section>
+<article id="start"><div class="eyebrow">ESP32-WROOM-32　/　Arduino · PlatformIO</div>
+<h1>ESP32 项目总目录</h1>
+<p>点击项目名打开 GitHub 仓库，选择「读原理」查看讲解和实验。可以按编号、器材或功能搜索。</p>
+<div class="box"><p><b>想用 ESP32 做热点？</b>　先用 <a href="#P07">P07</a> 比较不同位置的信号。已有 Wi-Fi 时看 <a href="#P12">P12</a> 的转发原理。要用 SIM 卡上网，<a href="#P20">P20</a> 还需要独立的 4G 模组、天线和电源。底板的 TF 卡槽供存储卡使用。</p></div>
+<h2>全部项目 · 24</h2><div class="links"><div class="entry"><a class="repo" href="https://github.com/yangzixuan736-commits/esp32-p01-ambient-light" target="_blank" rel="noopener noreferrer"><b>P01　五灯氛围灯 ↗</b><small>选色、调光、呼吸和追逐灯效</small></a><a class="read" href="#P01" aria-label="阅读五灯氛围灯原理">读原理</a></div><div class="entry"><a class="repo" href="https://github.com/yangzixuan736-commits/esp32-p02-thermometer" target="_blank" rel="noopener noreferrer"><b>P02　室温计与高温提醒 ↗</b><small>设置阈值，查看温度和报警状态</small></a><a class="read" href="#P02" aria-label="阅读室温计与高温提醒原理">读原理</a></div><div class="entry"><a class="repo" href="https://github.com/yangzixuan736-commits/esp32-p03-ntp-clock" target="_blank" rel="noopener noreferrer"><b>P03　联网电子时钟 ↗</b><small>NTP 对时、闹钟和整点报时</small></a><a class="read" href="#P03" aria-label="阅读联网电子时钟原理">读原理</a></div><div class="entry"><a class="repo" href="https://github.com/yangzixuan736-commits/esp32-p04-auto-fan" target="_blank" rel="noopener noreferrer"><b>P04　自动调速风扇 ↗</b><small>自动起转、调速与异常停机</small></a><a class="read" href="#P04" aria-label="阅读自动调速风扇原理">读原理</a></div><div class="entry"><a class="repo" href="https://github.com/yangzixuan736-commits/esp32-p05-reaction-duel" target="_blank" rel="noopener noreferrer"><b>P05　双人反应赛 ↗</b><small>随机亮灯，计时并判定抢跑</small></a><a class="read" href="#P05" aria-label="阅读双人反应赛原理">读原理</a></div><div class="entry"><a class="repo" href="https://github.com/yangzixuan736-commits/esp32-p06-ble-remote" target="_blank" rel="noopener noreferrer"><b>P06　蓝牙遥控器 ↗</b><small>PPT 翻页、切歌和调音量</small></a><a class="read" href="#P06" aria-label="阅读蓝牙遥控器原理">读原理</a></div><div class="entry"><a class="repo" href="https://github.com/yangzixuan736-commits/esp32-p07-wifi-signal" target="_blank" rel="noopener noreferrer"><b>P07　Wi-Fi 信号表 ↗</b><small>用串口比较实时信号和五次平均值</small></a><a class="read" href="#P07" aria-label="阅读Wi-Fi 信号表原理">读原理</a></div><div class="entry"><a class="repo" href="https://github.com/yangzixuan736-commits/esp32-p08-pc-monitor" target="_blank" rel="noopener noreferrer"><b>P08　电脑性能监视器 ↗</b><small>电脑负载、手机面板和高负载提醒</small></a><a class="read" href="#P08" aria-label="阅读电脑性能监视器原理">读原理</a></div><div class="entry"><a class="repo" href="https://github.com/yangzixuan736-commits/esp32-p09-mini-piano" target="_blank" rel="noopener noreferrer"><b>P09　四键小钢琴 ↗</b><small>弹奏四个音，重播内置旋律</small></a><a class="read" href="#P09" aria-label="阅读四键小钢琴原理">读原理</a></div><div class="entry"><a class="repo" href="https://github.com/yangzixuan736-commits/esp32-p10-pomodoro" target="_blank" rel="noopener noreferrer"><b>P10　番茄工作钟 ↗</b><small>专注与休息轮换，支持暂停和调时</small></a><a class="read" href="#P10" aria-label="阅读番茄工作钟原理">读原理</a></div><div class="entry"><a class="repo" href="https://github.com/yangzixuan736-commits/esp32-p11-smart-home" target="_blank" rel="noopener noreferrer"><b>P11　智能家居控制器 ↗</b><small>三种场景和独立通道</small></a><a class="read" href="#P11" aria-label="阅读智能家居控制器原理">读原理</a></div><div class="entry"><a class="repo" href="https://github.com/yangzixuan736-commits/esp32-p12-wifi-router" target="_blank" rel="noopener noreferrer"><b>P12　Wi-Fi 中继路由器 ↗</b><small>自建热点，用 NAPT 转发 IPv4 流量</small></a><a class="read" href="#P12" aria-label="阅读Wi-Fi 中继路由器原理">读原理</a></div><div class="entry"><a class="repo" href="https://github.com/yangzixuan736-commits/esp32-p13-voice-assistant" target="_blank" rel="noopener noreferrer"><b>P13　按键语音助手 ↗</b><small>离线试音，选配云端中文问答</small></a><a class="read" href="#P13" aria-label="阅读按键语音助手原理">读原理</a></div><div class="entry"><a class="repo" href="https://github.com/yangzixuan736-commits/esp32-p14-weather-station" target="_blank" rel="noopener noreferrer"><b>P14　三天天气站 ↗</b><small>读取指定地点的天气与降雨概率</small></a><a class="read" href="#P14" aria-label="阅读三天天气站原理">读原理</a></div><div class="entry"><a class="repo" href="https://github.com/yangzixuan736-commits/esp32-p15-irrigation" target="_blank" rel="noopener noreferrer"><b>P15　自动浇水站 ↗</b><small>两点标定、缺水停泵和用量限制</small></a><a class="read" href="#P15" aria-label="阅读自动浇水站原理">读原理</a></div><div class="entry"><a class="repo" href="https://github.com/yangzixuan736-commits/esp32-p16-rover" target="_blank" rel="noopener noreferrer"><b>P16　手机遥控小车 ↗</b><small>按住行驶，松手或断连停车</small></a><a class="read" href="#P16" aria-label="阅读手机遥控小车原理">读原理</a></div><div class="entry"><a class="repo" href="https://github.com/yangzixuan736-commits/esp32-p17-air-monitor" target="_blank" rel="noopener noreferrer"><b>P17　颗粒物监测仪 ↗</b><small>校验并显示三种粒径的颗粒物浓度</small></a><a class="read" href="#P17" aria-label="阅读颗粒物监测仪原理">读原理</a></div><div class="entry"><a class="repo" href="https://github.com/yangzixuan736-commits/esp32-p18-pixel-pet" target="_blank" rel="noopener noreferrer"><b>P18　电子宠物「芽团」 ↗</b><small>喂食、睡觉和接星星小游戏</small></a><a class="read" href="#P18" aria-label="阅读电子宠物「芽团」原理">读原理</a></div><div class="entry"><a class="repo" href="https://github.com/yangzixuan736-commits/esp32-p19-sd-drive" target="_blank" rel="noopener noreferrer"><b>P19　无线文件盘 ↗</b><small>浏览、上传、下载和校验文件</small></a><a class="read" href="#P19" aria-label="阅读无线文件盘原理">读原理</a></div><div class="entry"><a class="repo" href="https://github.com/yangzixuan736-commits/esp32-p20-lte-hotspot" target="_blank" rel="noopener noreferrer"><b>P20　4G 随身热点 ↗</b><small>PPP 拨号和 Wi-Fi 网络共享</small></a><a class="read" href="#P20" aria-label="阅读4G 随身热点原理">读原理</a></div><div class="entry"><a class="repo" href="https://github.com/yangzixuan736-commits/esp32-p21-desk-assistant" target="_blank" rel="noopener noreferrer"><b>P21　多功能桌面助手 ↗</b><small>一套程序整合温控、天气、闹钟与遥控</small></a><a class="read" href="#P21" aria-label="阅读多功能桌面助手原理">读原理</a></div><div class="entry"><a class="repo" href="https://github.com/yangzixuan736-commits/esp32-p22-phone-panel" target="_blank" rel="noopener noreferrer"><b>P22　旧手机控制台 ↗</b><small>本地触摸界面和实时温度曲线</small></a><a class="read" href="#P22" aria-label="阅读旧手机控制台原理">读原理</a></div><div class="entry"><a class="repo" href="https://github.com/yangzixuan736-commits/esp32-p23-ir-lamp" target="_blank" rel="noopener noreferrer"><b>P23　红外遥控灯 ↗</b><small>学习五个按键，断电保存映射</small></a><a class="read" href="#P23" aria-label="阅读红外遥控灯原理">读原理</a></div><div class="entry"><a class="repo" href="https://github.com/yangzixuan736-commits/esp32-p24-temperature-logger" target="_blank" rel="noopener noreferrer"><b>P24　温度记录仪 ↗</b><small>每分钟追加 CSV，可选联网校时</small></a><a class="read" href="#P24" aria-label="阅读温度记录仪原理">读原理</a></div></div></article><article id="P01" hidden><div class="eyebrow">P01　/　手机控制</div>
+<h1>五灯氛围灯</h1><p>用手机选颜色、调亮度，或让五颗灯珠一起呼吸、逐颗追逐。所有灯效都在 ESP32 上运行，关掉浏览器也会继续。</p>
+<small>主要器材　五颗 WS2812B</small>
+<div class="route">手机选色 → 网页校验参数 → 计算每颗灯的亮度 → WS2812B 灯带</div>
+<h2>工作原理</h2>
+<ol>
+<li><strong>接收手机指令</strong>　ESP32 自己开热点并提供控制网页。手机把改动发到 <code>/control</code>，<code>control()</code> 会检查亮度是否在 0～100 之间、颜色是否由六位十六进制数字组成。合格的设置才会写入变量，随后网页从响应中读回当前状态。</li>
+<li><strong>算出每颗灯的亮度</strong>　<code>animateLamp()</code> 把颜色拆成红、绿、蓝三个分量，用同一个比例 <code>gain</code> 缩放，调暗时就能大致保持原来的颜色。呼吸模式再乘上随时间平滑变化的系数，让亮度在设定值的十分之一和全部之间往返。</li>
+<li><strong>让亮点沿灯带移动</strong>　追逐模式用 <code>(now / 230) % 5</code> 算出最亮的灯珠编号。除法把毫秒换成步数，取余让编号从 4 回到 0。<code>board::pixel()</code> 给其他四颗灯的各颜色分量取约十二分之一，衬托出移动的亮点。</li>
+</ol>
+<div class="box"><p><strong>动手验证</strong>　选晴蓝、亮度 20% 和追逐模式，随后关闭浏览器。观察同一颗灯连续两次最亮的间隔，预计约为 1.15 秒。五步走完一圈，手机断开后灯效仍由板子独立计算。</p></div>
+<div class="actions"><a href="https://github.com/yangzixuan736-commits/esp32-p01-ambient-light" target="_blank" rel="noopener noreferrer">查看 GitHub 仓库 ↗</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p01-ambient-light/blob/main/P01_Ambient/P01_Ambient.ino" target="_blank" rel="noopener noreferrer">读主程序</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p01-ambient-light/archive/refs/heads/main.zip">下载工程 ZIP</a><a href="#start">返回总目录</a></div>
+<footer>接线与编译步骤见仓库首页。源码已通过编译检查，实验现象为预期结果。请在断电时核对底板引脚和驱动电路，首次烧录前备份原程序。</footer></article><article id="P02" hidden><div class="eyebrow">P02　/　桌面实验</div>
+<h1>室温计与高温提醒</h1><p>用 DS18B20 读室温。数码管显示摄氏温度，默认达到 30 ℃ 后每隔 2 秒响一次。这个示例适合桌面实验，不能承担消防或设备保护功能。</p>
+<small>主要器材　DS18B20、蜂鸣器</small>
+<div class="route">DS18B20 测温 → 校验读数 → 比较报警与解除阈值 → 数码管和蜂鸣器</div>
+<h2>工作原理</h2>
+<ol>
+<li><strong>把测温分成两步</strong>　<code>board::temperature()</code> 先让 DS18B20 开始测量，记下约 800 毫秒后的读取时间。等待期间，主循环仍能处理按键。到时间再读回九个字节，用循环冗余校验检查传输是否出错，并把带符号的温度原始值除以 16，换算成摄氏度。</li>
+<li><strong>给报警留出回差</strong>　温度达到 <code>limitC</code> 时，程序将 <code>alarmOn</code> 设为真。降到 <code>limitC - 1</code> 才解除报警。两个门槛之间保留上一次的状态，这样即使读数在上限附近来回波动，蜂鸣器也不会反复启动和停止。</li>
+<li><strong>单独记录静音状态</strong>　<code>silenced</code> 只控制本次报警是否发声，温度显示仍会更新。读数无效时，程序显示横线并暂停提示音，保留之前的报警状态，避免把传感器断线当作室温已经下降。</li>
+</ol>
+<div class="box"><p><strong>动手验证</strong>　假设室温稳定在 24.5 ℃，先把上限调到 25 ℃，此时应安静。再降到 24 ℃ 触发报警，随后调回 25 ℃。室温虽然低于上限，提示音仍会继续。调到 26 ℃ 后应停止，这就是回差的作用。</p></div>
+<div class="actions"><a href="https://github.com/yangzixuan736-commits/esp32-p02-thermometer" target="_blank" rel="noopener noreferrer">查看 GitHub 仓库 ↗</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p02-thermometer/blob/main/P02_Thermometer/P02_Thermometer.ino" target="_blank" rel="noopener noreferrer">读主程序</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p02-thermometer/archive/refs/heads/main.zip">下载工程 ZIP</a><a href="#start">返回总目录</a></div>
+<footer>接线与编译步骤见仓库首页。源码已通过编译检查，实验现象为预期结果。请在断电时核对底板引脚和驱动电路，首次烧录前备份原程序。</footer></article><article id="P03" hidden><div class="eyebrow">P03　/　桌面实验</div>
+<h1>联网电子时钟</h1><p>使用 NTP 网络校时，默认北京时间 UTC+8。四位数码管用 24 小时制显示时和分，例如 <code>0835</code> 表示 08:35。无需另接实时时钟模块。</p>
+<small>主要器材　Wi-Fi、数码管、蜂鸣器</small>
+<div class="route">网络时间服务器 → 系统时钟 → 每分钟判断一次 → 显示时间与报时</div>
+<h2>工作原理</h2>
+<ol>
+<li><strong>从网络取得时间</strong>　<code>serviceNetwork()</code> 在首次连上无线网络后调用 <code>configTime()</code>，让系统在后台向时间服务器校时。<code>UTC_OFFSET_SECONDS</code> 默认设为八小时对应的秒数，<code>localtime_r()</code> 据此把时间戳换算成北京时间。校时后短暂断网，系统时钟仍会继续走。</li>
+<li><strong>每分钟只判断一次</strong>　主循环每秒运行很多次。<code>epoch / 60</code> 用整数除法舍去秒数，结果与 <code>lastMinute</code> 不同时才检查提醒。程序还要求当前秒数不超过 3，避免刚连上网络时补响已经过去大半分钟的闹钟。</li>
+<li><strong>安排不同的提示音</strong>　闹钟和整点报时重合时优先响闹钟。<code>ringing</code> 记录是否正在提醒，<code>lastBeep</code> 控制两次短音间隔约 800 毫秒。程序每轮都能检查按键，因此不必等满 30 秒才能停铃。</li>
+</ol>
+<div class="box"><p><strong>动手验证</strong>　校时成功后，把闹钟设在接下来一两分钟内并开启。响铃时按一次 K3，再看串口打印的闹钟时间。分钟数应保持不变，这一分钟内也不会再次响铃。停铃操作已经消耗了这次按键。</p></div>
+<div class="actions"><a href="https://github.com/yangzixuan736-commits/esp32-p03-ntp-clock" target="_blank" rel="noopener noreferrer">查看 GitHub 仓库 ↗</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p03-ntp-clock/blob/main/P03_Clock/P03_Clock.ino" target="_blank" rel="noopener noreferrer">读主程序</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p03-ntp-clock/archive/refs/heads/main.zip">下载工程 ZIP</a><a href="#start">返回总目录</a></div>
+<footer>接线与编译步骤见仓库首页。源码已通过编译检查，实验现象为预期结果。请在断电时核对底板引脚和驱动电路，首次烧录前备份原程序。</footer></article><article id="P04" hidden><div class="eyebrow">P04　/　桌面实验</div>
+<h1>自动调速风扇</h1><p>温度升到 28 ℃ 时启动，降到 26 ℃ 才停止。上下限相差 2 ℃，能减少临界点附近频繁启停。这个实验采用<strong>读数无效即停机</strong>的策略，请勿用来给需要持续散热的设备提供保护。</p>
+<small>主要器材　温度探头、电机和驱动</small>
+<div class="route">温度读数 → 判断启停 → 计算占空比 → 驱动器调节风扇</div>
+<h2>工作原理</h2>
+<ol>
+<li><strong>判断是否允许起转</strong>　<code>speedFor()</code> 同时查看温度、暂停开关和上一次的运行状态。读数无效、用户暂停或温度降到 <code>startC - 2</code> 时，程序清除运行标记并返回零。停下后必须重新达到 <code>startC</code> 才能启动，减少温度小幅变化引起的频繁启停。</li>
+<li><strong>先起转再调速</strong>　电机从静止开始转动时需要克服静摩擦。<code>startedAt</code> 记住启动时刻，前 500 毫秒给出 100% 的驱动指令。起转后以 45% 为下限，温度从启动点升高 8 ℃ 的过程中，指令逐渐增加到 100%。</li>
+<li><strong>把百分比变成电脉冲</strong>　<code>board::fan()</code> 把百分比换算成 0～255 的控制值。ESP32 在 GPIO16 上输出每秒两万个周期的脉冲，改变每个周期内高电平的占比。电机驱动器据此供电，实际转速还受负载影响。</li>
+</ol>
+<div class="box"><p><strong>动手验证</strong>　保持电机电源断开，只用串口看指令。假设室温稳定在 24 ℃，把启动点从 25 ℃ 调到 24 ℃，应先看到 100%，约半秒后变为 45%。再把启动点降到 20 ℃，公式取整后的结果应为 72%。</p></div>
+<div class="actions"><a href="https://github.com/yangzixuan736-commits/esp32-p04-auto-fan" target="_blank" rel="noopener noreferrer">查看 GitHub 仓库 ↗</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p04-auto-fan/blob/main/P04_AutoFan/P04_AutoFan.ino" target="_blank" rel="noopener noreferrer">读主程序</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p04-auto-fan/archive/refs/heads/main.zip">下载工程 ZIP</a><a href="#start">返回总目录</a></div>
+<footer>接线与编译步骤见仓库首页。源码已通过编译检查，实验现象为预期结果。请在断电时核对底板引脚和驱动电路，首次烧录前备份原程序。</footer></article><article id="P05" hidden><div class="eyebrow">P05　/　桌面实验</div>
+<h1>双人反应赛</h1><p>两人等绿灯亮起再按键。程序显示较快一方的反应时间，单位毫秒。这个小游戏还会判定抢跑、平局和超时。</p>
+<small>主要器材　按键、彩灯、蜂鸣器</small>
+<div class="route">随机等待 → 亮灯计时 → 读取两个按键 → 判断抢跑、胜负或平局</div>
+<h2>工作原理</h2>
+<ol>
+<li><strong>给按键分工</strong>　开始键和复位键通过 <code>board::pressed()</code> 读取，电平稳定至少 22 毫秒后才确认按下，避免触点抖动造成重复操作。两名选手的按键则用 <code>board::down()</code> 直接读取，尽量让计时结果接近第一次按下的时刻。</li>
+<li><strong>区分抢跑和有效反应</strong>　<code>state</code> 记录当前比赛阶段。程序用 <code>esp_random()</code> 选取 2000～5000 毫秒的等待时间，期间仍然检查按键。在 <code>READY</code> 阶段按下会判抢跑。发出绿灯信号后，程序记下 <code>goAt</code> 并进入 <code>GO_NOW</code>，这时才开始计算成绩。</li>
+<li><strong>给平局留出时间</strong>　首次检测到选手按键时记下 <code>firstAt</code>。另一个键若也在 5 毫秒内被检测到，就判平局。<code>finishRound()</code> 显示的是 <code>firstAt - goAt</code>，等待另一人的时间不会加到成绩里。</li>
+</ol>
+<div class="box"><p><strong>动手验证</strong>　用同一个 K1 做对照。第一局在黄灯时按，红灯下的数字 <code>1</code> 代表抢跑者编号。第二局等绿灯亮后再默数一秒按下，蓝灯下应显示约一千毫秒。两局黄灯持续多久都不会计入有效成绩。</p></div>
+<div class="actions"><a href="https://github.com/yangzixuan736-commits/esp32-p05-reaction-duel" target="_blank" rel="noopener noreferrer">查看 GitHub 仓库 ↗</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p05-reaction-duel/blob/main/P05_Duel/P05_Duel.ino" target="_blank" rel="noopener noreferrer">读主程序</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p05-reaction-duel/archive/refs/heads/main.zip">下载工程 ZIP</a><a href="#start">返回总目录</a></div>
+<footer>接线与编译步骤见仓库首页。源码已通过编译检查，实验现象为预期结果。请在断电时核对底板引脚和驱动电路，首次烧录前备份原程序。</footer></article><article id="P06" hidden><div class="eyebrow">P06　/　电脑与网络</div>
+<h1>蓝牙遥控器</h1><p>适用于经典 ESP32 的 Arduino-ESP32 4.0.0 新版 BLE 接口。建议使用 Huge APP 分区。</p>
+<small>主要器材　四个按键、蓝牙电脑</small>
+<div class="route">按键消抖 → 选择翻页或音乐模式 → 蓝牙发送按下和松开报告</div>
+<h2>工作原理</h2>
+<ol>
+<li><strong>识别一次按键</strong>　<code>board::pressed()</code> 只在按键稳定地从松开变为按下时报告一次。主循环还会检查 K3 和 K4 是否同时按住，等 30 毫秒再确认。切换模式后，<code>combo</code> 会保持到两键都松开，防止按住不放时连续切换。</li>
+<li><strong>选择电脑能读懂的格式</strong>　ESP32 通过低功耗蓝牙把自己声明为人机接口设备。描述表 <code>keymap</code> 告诉电脑怎样解释两份输入报告。编号 1 用八个字节表示键盘状态，编号 2 用一个字节中的不同位表示音量和切歌操作。变量 <code>slideMode</code> 决定 K1、K2 使用哪一份报告。</li>
+<li><strong>发送按下与松开</strong>　<code>sendButton()</code> 先调用 <code>report.notify()</code> 通知电脑按下了哪个键。约 45 毫秒后，它把报告内容清零再发一次，让电脑知道按键已松开，避免一直重复翻页。</li>
+</ol>
+<div class="box"><p><strong>动手验证</strong>　在自己的电脑上打开一份多页文档，进入翻页模式。按住 K2 两秒，页面应只向下移动一次。松开片刻再按一次，才会继续向下移动。对比两次操作，就能看到一次按键事件与持续按住的区别。</p></div>
+<div class="actions"><a href="https://github.com/yangzixuan736-commits/esp32-p06-ble-remote" target="_blank" rel="noopener noreferrer">查看 GitHub 仓库 ↗</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p06-ble-remote/blob/main/P06_Remote/P06_Remote.ino" target="_blank" rel="noopener noreferrer">读主程序</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p06-ble-remote/archive/refs/heads/main.zip">下载工程 ZIP</a><a href="#start">返回总目录</a></div>
+<footer>接线与编译步骤见仓库首页。源码已通过编译检查，实验现象为预期结果。请在断电时核对底板引脚和驱动电路，首次烧录前备份原程序。</footer></article><article id="P07" hidden><div class="eyebrow">P07　/　电脑与网络</div>
+<h1>Wi-Fi 信号表</h1><p>每秒读取一次 ESP32 当前已连接接入点的接收信号强度（RSSI），单位 dBm。数值越接近 0，信号越强。例如 −48 dBm 强于 −75 dBm。信号强度不能直接表示网速。</p>
+<small>主要器材　核心板、已有无线网络</small>
+<div class="route">已连接的 Wi-Fi → 读取 RSSI → 保存最近五次读数 → 串口和灯光提示</div>
+<h2>工作原理</h2>
+<ol>
+<li><strong>读取接收信号强度</strong>　连上家中接入点后，程序约每秒调用一次 <code>WiFi.RSSI()</code>，得到以 dBm 表示的信号强度。这里采用对数刻度，数值从 −70 升到 −60，接收功率约变成原来的十倍。程序只接受大于 −127 且小于 0 的读数。</li>
+<li><strong>用五个位置保存最近的样本</strong>　数组 <code>samples</code> 存放读数，<code>nextSlot</code> 指向下次写入的位置。每写一次，程序就把位置加一再对 5 取余。从末尾回到开头时，新值刚好覆盖最旧的值，连续运行也只需要五个存储位置。</li>
+<li><strong>平滑短时波动</strong>　<code>displaySignal()</code> 用实际样本数 <code>countSamples</code> 作分母，求出这些 dBm 读数的算术平均值并四舍五入。刚连接时只算已有的读数，断线后清空样本，避免旧位置的数据影响新一轮显示。</li>
+</ol>
+<div class="box"><p><strong>动手验证</strong>　保持板子位置不变，在串口记录连续六行有效的 <code>Now</code> 值，期间不要按键。用第 2～6 行的五个数相加再除以 5，四舍五入后应与第 6 行的 <code>mean(5)</code> 一致。第 1 行已经被新样本替换。</p></div>
+<div class="actions"><a href="https://github.com/yangzixuan736-commits/esp32-p07-wifi-signal" target="_blank" rel="noopener noreferrer">查看 GitHub 仓库 ↗</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p07-wifi-signal/blob/main/P07_Signal/P07_Signal.ino" target="_blank" rel="noopener noreferrer">读主程序</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p07-wifi-signal/archive/refs/heads/main.zip">下载工程 ZIP</a><a href="#start">返回总目录</a></div>
+<footer>接线与编译步骤见仓库首页。源码已通过编译检查，实验现象为预期结果。请在断电时核对底板引脚和驱动电路，首次烧录前备份原程序。</footer></article><article id="P08" hidden><div class="eyebrow">P08　/　电脑与网络</div>
+<h1>电脑性能监视器</h1><p>电脑每秒经 USB 串口发送一次 CPU 和内存占用率。板子开独立局域网，手机端只读，不需要联网。四位数码管、按键和彩灯的参考接线见 Board.h，只有核心板也能看手机页面。</p>
+<small>主要器材　USB、Python、可选灯和按键</small>
+<div class="route">电脑采样 → USB 串口传输 → ESP32 校验 → 手机浏览器显示</div>
+<h2>工作原理</h2>
+<ol>
+<li><strong>把电脑负载写成一行文本</strong>　电脑端的 <code>sample()</code> 用 <code>psutil</code> 统计一秒内的处理器占用率，再读取内存占用率。两个百分数取整后组成类似 <code>PC,45,63</code> 的文本。末尾的换行符标记一条记录结束，方便开发板分辨连续到达的数据。</li>
+<li><strong>收到完整记录再更新</strong>　<code>receiveSample()</code> 逐个接收字符，遇到换行才解析。程序检查开头的 <code>PC</code>、两个数值的范围和末尾是否有多余字符。只有合格的记录才会刷新 <code>lastSample</code>，因此一行错误数据不会覆盖上一次有效读数。</li>
+<li><strong>区分零负载和失去联系</strong>　网页从 <code>/data</code> 读取占用率和在线标记。超过 4.5 秒没有有效记录时，程序把 <code>haveData</code> 设为假。网页下一次刷新就会隐藏旧数字，避免让人误以为电脑仍在发送数据。</li>
+</ol>
+<div class="box"><p><strong>动手验证</strong>　先关闭电脑端脚本，用串口监视器逐行发送带换行的 <code>PC,0,50</code> 和 <code>PC,101,50</code>。第一行应让网页显示处理器占用率为 0%。第二行超出范围，页面不会显示 101%。停止发送几秒后，数字应变为横线。</p></div>
+<div class="actions"><a href="https://github.com/yangzixuan736-commits/esp32-p08-pc-monitor" target="_blank" rel="noopener noreferrer">查看 GitHub 仓库 ↗</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p08-pc-monitor/blob/main/P08_PCMonitor/P08_PCMonitor.ino" target="_blank" rel="noopener noreferrer">读主程序</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p08-pc-monitor/archive/refs/heads/main.zip">下载工程 ZIP</a><a href="#start">返回总目录</a></div>
+<footer>接线与编译步骤见仓库首页。源码已通过编译检查，实验现象为预期结果。请在断电时核对底板引脚和驱动电路，首次烧录前备份原程序。</footer></article><article id="P09" hidden><div class="eyebrow">P09　/　桌面实验</div>
+<h1>四键小钢琴</h1><p>四个按键演奏四个音，无源蜂鸣器一次发一个音。上电会自动播放一段 12 音的小曲，数码管同步显示简谱音级。</p>
+<small>主要器材　按键、无源蜂鸣器</small>
+<div class="route">按键或旋律表 → 查出音高和时长 → 蜂鸣器发声、数码管显示音级</div>
+<h2>工作原理</h2>
+<ol>
+<li><strong>把一次按键识别为一个音</strong>　机械按键刚接通时，触点可能反复开合。单键演奏时，<code>board::pressed()</code> 等电平稳定至少 22 毫秒才确认按下，持续按住不会反复触发。程序用从零开始的编号查表，所以第四个按键对应数组下标 <code>3</code>。</li>
+<li><strong>分别记录弹什么和弹多久</strong>　自动演奏时，<code>phrase</code> 存按键编号，<code>beats</code> 存拍数。第三个音占两拍，共 480 毫秒，其中最后 45 毫秒留白，让相邻的音听起来更清楚。主循环用 <code>millis()</code> 判断何时换音，等待期间仍能响应按键。</li>
+<li><strong>用同一个编号控制声音和显示</strong>　<code>playKey()</code> 从 <code>frequencyHz</code> 取频率交给 <code>ledcWriteTone()</code> 驱动无源蜂鸣器，再从 <code>noteNumber</code> 取简谱音级。所有音共用一个输出通道，新音会直接替换旧音。</li>
+</ol>
+<div class="box"><p><strong>动手验证</strong>　等开机小曲结束，按住 K2 两秒，再松开重按。第一次应只响约 0.24 秒，串口只新增一条含 <code>587 Hz</code> 的记录。第二次按下才会再响一次，数码管两次都显示 <code>2</code>。</p></div>
+<div class="actions"><a href="https://github.com/yangzixuan736-commits/esp32-p09-mini-piano" target="_blank" rel="noopener noreferrer">查看 GitHub 仓库 ↗</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p09-mini-piano/blob/main/P09_Piano/P09_Piano.ino" target="_blank" rel="noopener noreferrer">读主程序</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p09-mini-piano/archive/refs/heads/main.zip">下载工程 ZIP</a><a href="#start">返回总目录</a></div>
+<footer>接线与编译步骤见仓库首页。源码已通过编译检查，实验现象为预期结果。请在断电时核对底板引脚和驱动电路，首次烧录前备份原程序。</footer></article><article id="P10" hidden><div class="eyebrow">P10　/　桌面实验</div>
+<h1>番茄工作钟</h1><p>默认专注 25 分钟、休息 5 分钟。按 K1 启动后，两个阶段会自动交替。四位数码管按分、秒显示，例如 <code>2500</code> 表示剩余 25 分钟，<code>0030</code> 表示剩余 30 秒。</p>
+<small>主要器材　按键、数码管、蜂鸣器</small>
+<div class="route">按键设置 → 计算已过时间 → 切换专注与休息 → 显示和提示音</div>
+<h2>工作原理</h2>
+<ol>
+<li><strong>区分待机和暂停</strong>　<code>started</code> 记录这一轮是否已开始，<code>running</code> 决定是否扣减时间。按下暂停时，前者仍为真，后者变为假。这样程序能记住当前阶段和剩余时间，也能避免暂停期间误按调时键改变本轮计划。</li>
+<li><strong>按实际经过的时间倒数</strong>　<code>advanceTimer()</code> 用当前毫秒数减去 <code>lastTick</code>。即使暂停，它也会更新这个时间点，恢复时就不会把暂停的几秒一并扣掉。如果专注阶段只剩 3 毫秒，两次检查相隔 5 毫秒，多出的 2 毫秒会计入休息阶段，避免每次切换都多等一点。</li>
+<li><strong>把毫秒换成读得懂的时间</strong>　程序将剩余时间向上取整到秒，再用整除和取余拆成分、秒交给 <code>board::showTime()</code>。因此最后半秒仍显示 <code>0001</code>。切换阶段时，<code>updateIndicator()</code> 会更新灯色，蜂鸣器也会提示。</li>
+</ol>
+<div class="box"><p><strong>动手验证</strong>　开始倒计时，按 K1 暂停并记下读数。等五秒再按 K1，黄灯应转回绿灯，倒计时从原读数继续，数字不会一下少五秒。</p></div>
+<div class="actions"><a href="https://github.com/yangzixuan736-commits/esp32-p10-pomodoro" target="_blank" rel="noopener noreferrer">查看 GitHub 仓库 ↗</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p10-pomodoro/blob/main/P10_Pomodoro/P10_Pomodoro.ino" target="_blank" rel="noopener noreferrer">读主程序</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p10-pomodoro/archive/refs/heads/main.zip">下载工程 ZIP</a><a href="#start">返回总目录</a></div>
+<footer>接线与编译步骤见仓库首页。源码已通过编译检查，实验现象为预期结果。请在断电时核对底板引脚和驱动电路，首次烧录前备份原程序。</footer></article><article id="P11" hidden><div class="eyebrow">P11　/　手机控制</div>
+<h1>智能家居控制器</h1><p>三个独立通道控制五灯、小风扇和演示指示灯。网页还提供回家、夜间、离开三种场景。整个项目只用低压直流，<strong>不要接入市电或家用电器</strong>。</p>
+<small>主要器材　灯、风扇、低压继电器</small>
+<div class="route">手机选择场景 → 拆分指令 → 控制灯、风扇与带定时的辅助输出</div>
+<h2>工作原理</h2>
+<ol>
+<li><strong>让手机发送具体指令</strong>　<code>beginPanel()</code> 在 ESP32 上建立热点并提供控制页。点击“回家”时，网页向 <code>/control</code> 发送 <code>scene=1</code>。板上的 <code>numberArg()</code> 检查参数是否为允许范围内的十进制数，避免把空输入误当成关闭指令。</li>
+<li><strong>把一个场景拆成三路动作</strong>　<code>control()</code> 先断开辅助输出，再调用 <code>turnLamp()</code> 和 <code>turnFan()</code>。“回家”选择暖黄灯和风扇中档。中档的编号是 <code>2</code>，查表得到 <code>duty[2]</code> 为 75，表示每个脉冲周期内约四分之三的时间输出高电平。实际转速还取决于电机和负载。</li>
+<li><strong>让板子负责定时关断</strong>　接通辅助输出前，<code>turnAux()</code> 先启动一次性定时器。约 60 秒后系统调用 <code>cutAux()</code> 断开继电器。手机每秒读取一次 <code>/state</code> 来更新倒数，关闭页面也不会取消定时器。</li>
+</ol>
+<div class="box"><p><strong>动手验证</strong>　辅助端只接带限流电阻的低压演示灯。接通后立即关掉网页，观察灯约一分钟后是否自行熄灭。重新打开页面，辅助按钮应恢复为“接通”。</p></div>
+<div class="actions"><a href="https://github.com/yangzixuan736-commits/esp32-p11-smart-home" target="_blank" rel="noopener noreferrer">查看 GitHub 仓库 ↗</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p11-smart-home/blob/main/P11_Home/P11_Home.ino" target="_blank" rel="noopener noreferrer">读主程序</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p11-smart-home/archive/refs/heads/main.zip">下载工程 ZIP</a><a href="#start">返回总目录</a></div>
+<footer>接线与编译步骤见仓库首页。源码已通过编译检查，实验现象为预期结果。请在断电时核对底板引脚和驱动电路，首次烧录前备份原程序。</footer></article><article id="P12" hidden><div class="eyebrow">P12　/　电脑与网络</div>
+<h1>Wi-Fi 中继路由器</h1><p>开发板用 STA 连接已有的 2.4 GHz Wi-Fi，拿到 IPv4 地址和 DNS 后才建热点，通过 NAPT 转发。无需底板或手机卡。配置入口在 Settings.h，项目使用 Arduino-ESP32 4.0.0。</p>
+<small>主要器材　核心板、2.4 GHz 上游网络</small>
+<div class="route">手机连入 ESP32 热点 → 转换地址和端口 → 上游 Wi-Fi → 外网</div>
+<h2>工作原理</h2>
+<ol>
+<li><strong>先让板子成为上游网络的用户</strong>　<code>WiFi.begin()</code> 让 ESP32 像手机一样连接已有的无线网络。取得 IPv4 地址后，<code>shareNetwork()</code> 还会检查 DNS 服务器地址。手机访问网站时通常要先将域名解析为地址，所以程序会等这项信息就绪再开放热点。</li>
+<li><strong>给下游设备划分独立网段</strong>　<code>WiFi.AP.config()</code> 配置热点的网关和地址分配参数，并把上游提供的 DNS 交给客户端。默认网关是 <code>192.168.4.1</code>。如果上游地址的前三段也是 <code>192.168.4</code>，程序就改用 <code>192.168.83.1</code>，避开常见的网段冲突。</li>
+<li><strong>按地址和端口转发数据</strong>　<code>WiFi.AP.enableNAPT(true)</code> 开启网络地址与端口转换。多台设备可以共用板子的上游地址访问外网，返回的数据依据转换记录送回各自的设备。上游地址或 DNS 改变时，程序会关闭旧热点，再按新配置重建。</li>
+</ol>
+<div class="box"><p><strong>动手验证</strong>　在自己管理的网络里，只让一台手机加入下游热点。观察串口约每十秒打印的 <code>clients</code>，再让手机主动断开。接入数应从 1 变为 0，板子仍会报告上游的信号强度。</p></div>
+<div class="actions"><a href="https://github.com/yangzixuan736-commits/esp32-p12-wifi-router" target="_blank" rel="noopener noreferrer">查看 GitHub 仓库 ↗</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p12-wifi-router/blob/main/P12_Router/P12_Router.ino" target="_blank" rel="noopener noreferrer">读主程序</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p12-wifi-router/archive/refs/heads/main.zip">下载工程 ZIP</a><a href="#start">返回总目录</a></div>
+<footer>接线与编译步骤见仓库首页。源码已通过编译检查，实验现象为预期结果。请在断电时核对底板引脚和驱动电路，首次烧录前备份原程序。</footer></article><article id="P13" hidden><div class="eyebrow">P13　/　扩展硬件</div>
+<h1>按键语音助手</h1><p>按一次 K1 录 4 秒，电脑端识别语音、生成中文回答并合成语音，ESP32 用扬声器播放。录音经 USB 流式传送，适配无 PSRAM 的经典 ESP32。默认运行本地回放，无需账号。对话模式需要电脑联网及可用的语音、文本模型 API 额度。</p>
+<small>主要器材　INMP441、MAX98357A、扬声器、电脑</small>
+<div class="route">按键录音 → I²S 采样 → USB 传给电脑 → 分块回传 → 扬声器播放</div>
+<h2>工作原理</h2>
+<ol>
+<li><strong>把声音变成数字</strong>　按下 K1 后，<code>capture()</code> 通过 I²S 读取麦克风，先丢弃约 80 毫秒的数据，等时钟稳定。麦克风选用左声道，程序从交替排列的左右声道中取出 <code>input[2*i]</code>，再将每个采样值缩放并限制在 16 位有符号整数范围内。</li>
+<li><strong>边录边交给电脑</strong>　每秒采集 16,000 个样本，录制 4 秒，每个样本占 2 字节，合计 128,000 字节。板子先发出 <code>MIC 128000</code>，随后每次发送 128 个样本，节省板载内存。电脑上的 <code>bridge.py</code> 默认原样回传录音，只有启用 <code>--chat</code> 才会将录音交给在线服务转写，再生成回答并合成语音。</li>
+<li><strong>让播放端决定传输节奏</strong>　<code>playback()</code> 每发一次 <code>NEXT</code>，电脑就发送最多 512 字节。板子把单声道样本的幅度缩至约四分之一，再复制到左右声道送往功放。分块请求可以避免电脑一次发送过多数据。</li>
+</ol>
+<div class="box"><p><strong>动手验证</strong>　选择本地回放，让扬声器远离耳朵。按键后隔半秒轻敲桌面两次，停一秒再敲一次。回放时应听到相同的节奏，电脑随后提示“可再次按 K1”。</p></div>
+<div class="actions"><a href="https://github.com/yangzixuan736-commits/esp32-p13-voice-assistant" target="_blank" rel="noopener noreferrer">查看 GitHub 仓库 ↗</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p13-voice-assistant/blob/main/P13_Voice/P13_Voice.ino" target="_blank" rel="noopener noreferrer">读主程序</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p13-voice-assistant/archive/refs/heads/main.zip">下载工程 ZIP</a><a href="#start">返回总目录</a></div>
+<footer>接线与编译步骤见仓库首页。源码已通过编译检查，实验现象为预期结果。请在断电时核对底板引脚和驱动电路，首次烧录前备份原程序。</footer></article><article id="P14" hidden><div class="eyebrow">P14　/　扩展硬件</div>
+<h1>三天天气站</h1><p>ESP32 从 <a href="https://open-meteo.com/en/docs">Open-Meteo Forecast API</a> 获取所选坐标的当前天气和含今天在内的三天预报。显示的是气象模型数据，不代表开发板所在房间的实测温湿度。可用于个人非商业演示，无需申请 API 密钥。</p>
+<small>主要器材　Wi-Fi、可选 SSD1306</small>
+<div class="route">经纬度与网络时间 → HTTPS 获取预报 → 校验数据 → 串口或屏幕显示</div>
+<h2>工作原理</h2>
+<ol>
+<li><strong>按坐标查询当地天气</strong>　<code>configTime()</code> 启动网络校时，让 ESP32 能判断服务器证书是否在有效期内。<code>weather::download()</code> 用经纬度发起 HTTPS 请求，参数 <code>timezone=auto</code> 让服务按查询地点的时区返回日期，<code>forecast_days=3</code> 指定从当地今天起的三天。</li>
+<li><strong>先检查整份预报</strong>　<code>parse()</code> 把当前天气和逐日数据读入临时变量 <code>next</code>。若某天最低温高于最高温，程序就放弃这次更新，避免把新旧预报拼在一起。降水概率允许缺失，程序用 <code>-1</code> 标记，屏幕显示 <code>--</code>，这样就能与明确的零概率区分开。</li>
+<li><strong>把联网更新和屏幕翻页分开</strong>　请求成功后，<code>lastSuccess</code> 记下获取时间。<code>drawWeather()</code> 每约 6 秒切换当前天气和预报页，两页共用同一份数据。网络正常时约 15 分钟才重新请求一次，既方便阅读，也减少重复下载。</li>
+</ol>
+<div class="box"><p><strong>动手验证</strong>　首次成功获取天气后同时观察屏幕和串口约一分钟。屏幕应多次翻页，底部距上次获取的时间应从 <code>0M AGO</code> 变为 <code>1M AGO</code>，串口不会每翻一页就打印一次新的 HTTP 状态。</p></div>
+<div class="actions"><a href="https://github.com/yangzixuan736-commits/esp32-p14-weather-station" target="_blank" rel="noopener noreferrer">查看 GitHub 仓库 ↗</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p14-weather-station/blob/main/P14_Weather/P14_Weather.ino" target="_blank" rel="noopener noreferrer">读主程序</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p14-weather-station/archive/refs/heads/main.zip">下载工程 ZIP</a><a href="#start">返回总目录</a></div>
+<footer>接线与编译步骤见仓库首页。源码已通过编译检查，实验现象为预期结果。请在断电时核对底板引脚和驱动电路，首次烧录前备份原程序。</footer></article><article id="P15" hidden><div class="eyebrow">P15　/　扩展硬件</div>
+<h1>自动浇水站</h1><p>用电容式土壤探头测量相对湿度，浮球确认水箱有水，再用低压泵短时浇灌。适合有人看护的实验。<strong>不可省略浮球，也不要把检测端短接来绕过保护。</strong> 浮球卡住、管道堵塞或接点粘连时，软件无法确认流量或保证停水。</p>
+<small>主要器材　土壤探头、浮球、泵、继电器</small>
+<div class="route">土壤读数与水位 → 标定和稳定性判断 → 检查用量 → 短时驱动水泵</div>
+<h2>工作原理</h2>
+<ol>
+<li><strong>把探头电压换成土壤湿度百分比</strong>　<code>sample()</code> 每次读取 8 个模数转换值并取平均。组内最大值与最小值相差超过 250，或相邻两组均值相差超过 250，程序都会重新等待 1.5 秒。读数稳定后，程序按干点到湿点的跨度计算百分比。即使探头遇水后读数下降，湿度仍会随之上升。</li>
+<li><strong>分清短暂波动和持续干燥</strong>　在自动模式下，只有水位、探头、存储和用量限制都允许浇水时，<code>drySince</code> 才开始记录湿度不高于 30% 的持续时间。中途一旦超过阈值就重新计时，连续达到 15 秒才尝试启动。</li>
+<li><strong>先记录用量，再接通水泵</strong>　<code>startDose()</code> 先把本次用量写入断电后仍能保存的存储区，再复查水位和湿度。独立任务负责停泵，单次约 1.5 秒，湿度达到 55% 会提前结束。缺水或探头异常时，<code>halt()</code> 还会关闭自动模式。</li>
+</ol>
+<div class="box"><p><strong>动手验证</strong>　断开水泵电源，保持自动关闭。完成标定后，将探头从干土移到湿土。若两次采样的均值突变超过 250，网页应短暂显示“信号异常或等待稳定”，随后恢复较高的湿度读数。</p></div>
+<div class="actions"><a href="https://github.com/yangzixuan736-commits/esp32-p15-irrigation" target="_blank" rel="noopener noreferrer">查看 GitHub 仓库 ↗</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p15-irrigation/blob/main/P15_Irrigation/P15_Irrigation.ino" target="_blank" rel="noopener noreferrer">读主程序</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p15-irrigation/archive/refs/heads/main.zip">下载工程 ZIP</a><a href="#start">返回总目录</a></div>
+<footer>接线与编译步骤见仓库首页。源码已通过编译检查，实验现象为预期结果。请在断电时核对底板引脚和驱动电路，首次烧录前备份原程序。</footer></article><article id="P16" hidden><div class="eyebrow">P16　/　扩展硬件</div>
+<h1>手机遥控小车</h1><p>仅用于小型低压玩具底盘。请在空旷平地、低速、视线内操作，远离楼梯、道路、宠物和人脚。首次测试架空车轮，固定底盘。<strong>切断电机电源的实体开关</strong>要能随时够到。软件停车后车轮还会滑行。</p>
+<small>主要器材　底盘、双电机、DRV8833、电源</small>
+<div class="route">手机按住方向键 → 定期更新指令 → 分别驱动两轮 → 超时停车</div>
+<h2>工作原理</h2>
+<ol>
+<li><strong>让每次按住都有独立的行驶许可</strong>　手指按下方向键时，网页先请求 <code>drive::arm()</code> 分配一个新编号 <code>key</code>。申请许可本身不会驱动车轮。手指仍按住时，网页才带着编号、方向和速度发送行驶指令。松手会请求停车并撤销许可，迟到的旧指令无法凭旧编号重新起步。</li>
+<li><strong>把方向换算成两个车轮的动作</strong>　<code>drive::task()</code> 分别计算左右轮的驱动值。前进时两轮向前，左转时左轮后退、右轮前进。<code>wheel()</code> 按正负号选择电机驱动器的输入端，用脉冲宽度调制控制输出强度。速度滑块设置的是占空比，实际车速还会受电量和地面阻力影响。</li>
+<li><strong>让控制板自行判断何时停止</strong>　独立任务反复调用 <code>check()</code>。按下实体停车键、约 450 毫秒未收到有效续行指令，或本次许可满 8 秒，程序都会清除许可并拉低驱动器的 <code>nSLEEP</code> 引脚。即使网页卡住，板子也能执行停车判断。</li>
+</ol>
+<div class="box"><p><strong>动手验证</strong>　断开电机电源，只给开发板供电。按住网页的“前进”约九秒，状态应先显示“前进”，约八秒后自行回到“停止”。保持按住也不会再次启动。这个实验只验证控制状态，车轮滑行距离需另行测试。</p></div>
+<div class="actions"><a href="https://github.com/yangzixuan736-commits/esp32-p16-rover" target="_blank" rel="noopener noreferrer">查看 GitHub 仓库 ↗</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p16-rover/blob/main/P16_Rover/P16_Rover.ino" target="_blank" rel="noopener noreferrer">读主程序</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p16-rover/archive/refs/heads/main.zip">下载工程 ZIP</a><a href="#start">返回总目录</a></div>
+<footer>接线与编译步骤见仓库首页。源码已通过编译检查，实验现象为预期结果。请在断电时核对底板引脚和驱动电路，首次烧录前备份原程序。</footer></article><article id="P17" hidden><div class="eyebrow">P17　/　扩展硬件</div>
+<h1>颗粒物监测仪</h1><p>读取攀藤 PMS5003 的数字输出，显示大气环境下的 PM1.0、PM2.5、PM10，单位都是微克每立方米（μg/m³）。此项目不测 CO₂、VOC 或甲醛，也不把瞬时读数转换成 AQI。默认保留传感器原厂输出，未做现场比对校准。</p>
+<small>主要器材　PMS5003、可选 SSD1306</small>
+<div class="route">PMS5003 串口数据 → 找到帧头 → 校验完整性 → 显示三组颗粒物浓度</div>
+<h2>工作原理</h2>
+<ol>
+<li><strong>寻找一帧的起点</strong>　PMS5003 连续发送字节，开发板可能恰好从一帧中间开始接收。每次 <code>Serial2.read()</code> 取出一个字节，<code>sensor.accept()</code> 就检查缓冲区开头。帧头或长度不符时只移走一个字节，保留后面可能属于下一帧的数据。即使途中丢了一个字节，程序也有机会重新对准帧头。</li>
+<li><strong>验证后再换算</strong>　收齐 32 字节后，程序把前 30 字节相加，与末尾两个字节组成的校验值比较。通过后，<code>wordAt(12)</code> 才把大气环境下 PM2.5 的高、低字节合成读数。若高字节为 1、低字节为 2，结果是 1 × 256 + 2，即 258。</li>
+<li><strong>分开处理读数和提醒</strong>　<code>reportAir()</code> 用 <code>GAIN</code> 和 <code>OFFSET</code> 修正 PM2.5，再与 <code>ALERT_UG</code> 比较。串口保留原值 <code>raw</code>，便于区分浓度变化和提醒条件变化。</li>
+</ol>
+<div class="box"><p><strong>动手验证</strong>　在代码副本中把 <code>ALERT_UG</code> 暂改为 0，上传并等预热结束。只要读数有效，即使浓度为零也应看到 <code>HIGH</code>。实验后恢复默认值 75，无需制造烟雾。</p></div>
+<div class="actions"><a href="https://github.com/yangzixuan736-commits/esp32-p17-air-monitor" target="_blank" rel="noopener noreferrer">查看 GitHub 仓库 ↗</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p17-air-monitor/blob/main/P17_Air/P17_Air.ino" target="_blank" rel="noopener noreferrer">读主程序</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p17-air-monitor/archive/refs/heads/main.zip">下载工程 ZIP</a><a href="#start">返回总目录</a></div>
+<footer>接线与编译步骤见仓库首页。源码已通过编译检查，实验现象为预期结果。请在断电时核对底板引脚和驱动电路，首次烧录前备份原程序。</footer></article><article id="P18" hidden><div class="eyebrow">P18　/　扩展硬件</div>
+<h1>电子宠物「芽团」</h1><p>“芽团”是一粒长出两片小叶的原创种子。它会呼吸、眨眼、吃果子、睡觉，接住星星时还会跳起来。程序用点、圆和矩形逐帧绘制，无需联网、下载素材或安装外部库。</p>
+<small>主要器材　SSD1306、按键</small>
+<div class="route">按键操作与时间流逝 → 更新宠物状态 → 绘制像素画面 → OLED 显示</div>
+<h2>工作原理</h2>
+<ol>
+<li><strong>一次按下只算一次</strong>　机械按键接通时可能在高低电平之间跳动。<code>pressed()</code> 记录电平最后变化的时刻，等它连续稳定至少 24 毫秒才接受新状态。按住不放时，<code>held</code> 会阻止同一次按压反复触发动作。</li>
+<li><strong>按当前场景解释按键</strong>　<code>act()</code> 根据 <code>scene</code> 决定 K2 的用途。空闲且饱食度、体力足够时，它启动游戏并用 <code>sceneAt</code> 记录起点。游戏中再次按下，程序就检查星星中心的横坐标是否落在 52 到 76 之间，两个端点也算命中。</li>
+<li><strong>用经过的时间画动画</strong>　<code>starX()</code> 根据游戏已持续的毫秒数计算位置。画面约每 55 毫秒刷新一次，命中判断也用同一个函数。即使某帧画得慢，下一帧仍能按时间算出星星应该到达的位置。</li>
+</ol>
+<div class="box"><p><strong>动手验证</strong>　刚开机时按住 K2 超过 9 秒。星星应来回移动，最后出现 <code>TIME UP</code>。松开再按才能开始下一局，这说明长按没有被当成第二次接星操作。</p></div>
+<div class="actions"><a href="https://github.com/yangzixuan736-commits/esp32-p18-pixel-pet" target="_blank" rel="noopener noreferrer">查看 GitHub 仓库 ↗</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p18-pixel-pet/blob/main/P18_Pet/P18_Pet.ino" target="_blank" rel="noopener noreferrer">读主程序</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p18-pixel-pet/archive/refs/heads/main.zip">下载工程 ZIP</a><a href="#start">返回总目录</a></div>
+<footer>接线与编译步骤见仓库首页。源码已通过编译检查，实验现象为预期结果。请在断电时核对底板引脚和驱动电路，首次烧录前备份原程序。</footer></article><article id="P19" hidden><div class="eyebrow">P19　/　扩展硬件</div>
+<h1>无线文件盘</h1><p>ESP32 自建仅允许一台终端连接的加密热点，手机或电脑通过浏览器列出、上传和下载 microSD 卡上 <code>/SHARE</code> 目录中的文件。无需家用路由器、外网或 App。网页和热点各有独立密码，重启后都会更换。</p>
+<small>主要器材　FAT32 microSD 卡、SPI 卡座</small>
+<div class="route">浏览器上传 → 临时文件 → 核对长度与 CRC32 → 移入共享目录</div>
+<h2>工作原理</h2>
+<ol>
+<li><strong>先记下原文件的特征</strong>　浏览器用 <code>crc32()</code> 根据文件内容计算校验值，再通过请求头 <code>X-Bytes</code> 和 <code>X-CRC32</code> 分别发送字节数和校验值。两个文件即使一样长，内容也可能不同，所以只核对大小还不够。</li>
+<li><strong>分块写入临时文件</strong>　开发板核对登录信息和页面令牌后，<code>checks::safeName()</code> 检查文件名。<code>receive()</code> 把陆续收到的数据写进卡根目录的临时文件，累计已写字节数。这样既省下整份文件占用的内存，又能让未写完的内容留在共享目录之外。</li>
+<li><strong>读回校验后再共享</strong>　<code>verify()</code> 每次最多读回 1024 字节，逐块更新校验值。<code>finish()</code> 确认长度和校验值都匹配、目标文件仍不存在，才调用 <code>SD.rename()</code> 把文件移入 <code>/SHARE</code>。</li>
+</ol>
+<div class="box"><p><strong>动手验证</strong>　在已备份的卡上试传一个名为 <code>empty.txt</code> 的零字节新文件。串口应先显示 <code>Receiving 0 bytes</code>，再显示 <code>Saved</code>，网页列出 <code>0 B</code>。空文件有明确的长度和校验值，也能完成一次有效上传。</p></div>
+<div class="actions"><a href="https://github.com/yangzixuan736-commits/esp32-p19-sd-drive" target="_blank" rel="noopener noreferrer">查看 GitHub 仓库 ↗</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p19-sd-drive/blob/main/P19_SDDrive/P19_SDDrive.ino" target="_blank" rel="noopener noreferrer">读主程序</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p19-sd-drive/archive/refs/heads/main.zip">下载工程 ZIP</a><a href="#start">返回总目录</a></div>
+<footer>接线与编译步骤见仓库首页。源码已通过编译检查，实验现象为预期结果。请在断电时核对底板引脚和驱动电路，首次烧录前备份原程序。</footer></article><article id="P20" hidden><div class="eyebrow">P20　/　扩展硬件</div>
+<h1>4G 随身热点</h1><p>核心板经 UART 驱动 SIM7600 系列 4G 模组，使用 PPP 获取 IP 和 DNS，再打开 2.4 GHz 热点并开启 NAPT。使用 Arduino-ESP32 4.0.0，串口 115200。底板 TF 卡槽仅供存储卡。</p>
+<small>主要器材　SIM7600、SIM 卡、天线和独立供电</small>
+<div class="route">手机连入热点 → ESP32 转发 → 串口 PPP 链路 → SIM7600 接入蜂窝网络</div>
+<h2>工作原理</h2>
+<ol>
+<li><strong>先让模组接入运营商网络</strong>　<code>PPP.setApn()</code> 指定运营商的数据接入点。<code>PPP.attached()</code> 在命令模式下查询模组是否已附着到移动数据网络。确认后，程序切到数据模式，用 PPP 协议在串口上传送网络数据包。</li>
+<li><strong>把拨号和建热点分开</strong>　<code>PPP.hasIP()</code> 表示开发板拿到了上游地址。手机要按域名访问网站，还需要 DNS 服务器的地址。因此 <code>shareNetwork()</code> 遇到全零的 DNS 地址时会等待。若此时掉线，程序会尝试切回命令模式，才能再次查询网络状态。</li>
+<li><strong>把回包送回对应设备</strong>　<code>WiFi.AP.enableNAPT(true)</code> 启用网络地址和端口转换。手机发出的连接共用蜂窝网络分配的地址，开发板记录端口对应关系，收到回复时据此找到发起连接的手机。</li>
+</ol>
+<div class="box"><p><strong>动手验证</strong>　等串口显示 <code>NAPT ready</code> 后，将手机连上热点，查看 Wi-Fi 详情中的网关或路由器地址。它应与日志里的 <code>AP</code> 一致。再对照 <code>upstream</code>，就能分辨手机连接的网关和蜂窝网络分配的地址。</p></div>
+<div class="actions"><a href="https://github.com/yangzixuan736-commits/esp32-p20-lte-hotspot" target="_blank" rel="noopener noreferrer">查看 GitHub 仓库 ↗</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p20-lte-hotspot/blob/main/P20_LTE/P20_LTE.ino" target="_blank" rel="noopener noreferrer">读主程序</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p20-lte-hotspot/archive/refs/heads/main.zip">下载工程 ZIP</a><a href="#start">返回总目录</a></div>
+<footer>接线与编译步骤见仓库首页。源码已通过编译检查，实验现象为预期结果。请在断电时核对底板引脚和驱动电路，首次烧录前备份原程序。</footer></article><article id="P21" hidden><div class="eyebrow">P21　/　综合应用</div>
+<h1>多功能桌面助手</h1><p>一块板同时管理时间、倒计时、闹钟、温度、风扇和彩灯。手机连接本机热点可离线控制。可选用已有 Wi-Fi 自动对时和更新 Open-Meteo 天气。</p>
+<small>主要器材　时钟、温度探头、风扇、灯、红外</small>
+<div class="route">本地传感器与联网预报 → 更新共享状态 → 时钟、温控和手机面板</div>
+<h2>工作原理</h2>
+<ol>
+<li><strong>区分两种时间输入</strong>　网页上的每日闹钟和倒计时都交给 <code>applyCommand()</code> 处理。闹钟用 <code>alarmMinute</code> 保存从当天零点算起的分钟数，例如早上七点半对应 450。倒计时只关心还要等多久，<code>startCountdown()</code> 把时长换成毫秒，加到开机计时 <code>millis()</code> 上。</li>
+<li><strong>分别判断何时提醒</strong>　<code>tickClock()</code> 用校准后的北京时间匹配闹钟，用开机计时判断倒计时是否到期。主循环在一分钟内会执行很多次，<code>lastAlarm</code> 记住已经响过的那一分钟，避免连续触发。</li>
+<li><strong>让其他功能继续响应</strong>　到点后 <code>ring()</code> 启动蜂鸣器，主循环约 1.4 秒后关掉它。联网查天气也由独立的 <code>weatherLoop()</code> 执行，通过队列交回最新结果，主循环不必停下来等网络响应。</li>
+</ol>
+<div class="box"><p><strong>动手验证</strong>　只用核心板，留空 <code>HOME_WIFI</code>，断电再上电后先在网页启动两分钟倒计时。等剩余时间开始减少，再点“用手机校时”。时钟应从横线变成当前时间，倒计时则继续递减。</p></div>
+<div class="actions"><a href="https://github.com/yangzixuan736-commits/esp32-p21-desk-assistant" target="_blank" rel="noopener noreferrer">查看 GitHub 仓库 ↗</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p21-desk-assistant/blob/main/P21_Desk/P21_Desk.ino" target="_blank" rel="noopener noreferrer">读主程序</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p21-desk-assistant/archive/refs/heads/main.zip">下载工程 ZIP</a><a href="#start">返回总目录</a></div>
+<footer>接线与编译步骤见仓库首页。源码已通过编译检查，实验现象为预期结果。请在断电时核对底板引脚和驱动电路，首次烧录前备份原程序。</footer></article><article id="P22" hidden><div class="eyebrow">P22　/　综合应用</div>
+<h1>旧手机控制台</h1><p>手机横放可同时看时钟、温度曲线和控件，竖放可上下滚动。ESP32 自己提供网页、控制和传感器数据，手机无需装 App。实体按键也能操作，手机会同步更新。</p>
+<small>主要器材　旧手机、DS18B20、灯、风扇、蜂鸣器</small>
+<div class="route">旧手机打开网页 → 发送控制指令 → 板端执行 → 页面刷新温度曲线</div>
+<h2>工作原理</h2>
+<ol>
+<li><strong>手机把点击变成请求</strong>　页面由 ESP32 提供。点“暖光”时，网页调用 <code>send('lamp=1')</code>，把选项编号发到 <code>/control</code>。开发板用 <code>numberArg()</code> 检查每个字符和数值范围，避免把空值或拼错的指令误认成关灯。</li>
+<li><strong>实体按键和网页共用状态</strong>　<code>control()</code> 收到灯光指令后调用 <code>lightMode()</code>。按下 K1 也会调用它，更新同一个变量 <code>lamp</code>，再把对应的颜色发给灯珠。这样两种操作方式可以轮流使用，无需互相传递按键记录。</li>
+<li><strong>浏览器定期核对结果</strong>　页面在前台时，<code>refresh()</code> 通常每秒向 <code>/state</code> 查询一次。若查询发出后又点了按钮，<code>changeId</code> 就会增加，旧回复因编号不符而被忽略，避免按钮高亮跳回上一次的选择。</li>
+</ol>
+<div class="box"><p><strong>动手验证</strong>　只接核心板，在同一部手机的两个浏览器标签页中打开面板。在第一个页面选“夜蓝”，再切到第二个页面。等它更新后，“夜蓝”也应高亮，说明当前选择保存在开发板上。</p></div>
+<div class="actions"><a href="https://github.com/yangzixuan736-commits/esp32-p22-phone-panel" target="_blank" rel="noopener noreferrer">查看 GitHub 仓库 ↗</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p22-phone-panel/blob/main/P22_PhonePanel/P22_PhonePanel.ino" target="_blank" rel="noopener noreferrer">读主程序</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p22-phone-panel/archive/refs/heads/main.zip">下载工程 ZIP</a><a href="#start">返回总目录</a></div>
+<footer>接线与编译步骤见仓库首页。源码已通过编译检查，实验现象为预期结果。请在断电时核对底板引脚和驱动电路，首次烧录前备份原程序。</footer></article><article id="P23" hidden><div class="eyebrow">P23　/　桌面实验</div>
+<h1>红外遥控灯</h1><p>用一个 38 kHz 红外解调接收头学习 NEC 遥控器的五个按键，控制五颗串联 WS2812B 灯。每个按键的编码保存在 ESP32 的非易失存储区，重启后可以继续使用。</p>
+<small>主要器材　NEC 遥控器、接收头、彩灯</small>
+<div class="route">红外接收头 → 解码 NEC 信号 → 查找已学习的按键 → 切换灯光</div>
+<h2>工作原理</h2>
+<ol>
+<li><strong>用脉冲间隔识别按键</strong>　红外接收头把光信号转换为高低电平。每次电平由高变低，<code>onIrEdge()</code> 就计算与上一次下降沿的间隔。约 13.5 毫秒的间隔表示一帧开始，随后约 1.125 毫秒代表 0，约 2.25 毫秒代表 1。</li>
+<li><strong>拼出完整编码再校验</strong>　收齐 32 位后，中断把结果放入 <code>pendingCode</code>，交给主循环处理。<code>receiveCode()</code> 检查命令字节和反码是否逐位相反。若两者按位异或的结果不等于 <code>0xff</code>，程序就丢弃这帧，减少误触发。</li>
+<li><strong>将编码对应到灯光动作</strong>　学习时，程序检查 <code>savedCodes</code>，防止同一个按键同时代表两种动作，再用 <code>lampPrefs.putUInt()</code> 把新编码写入断电后仍能保留的存储区。正常使用时，程序按完整编码查找动作，再由 <code>useAction()</code> 选择颜色或切换开关。</li>
+</ol>
+<div class="box"><p><strong>动手验证</strong>　选一个已学会开红灯的遥控键。串口发送 <code>3</code>，在 15 秒内短按这个键，应看到 <code>Already used</code>。发送 <code>x</code> 取消学习，再按原键应仍亮红灯。</p></div>
+<div class="actions"><a href="https://github.com/yangzixuan736-commits/esp32-p23-ir-lamp" target="_blank" rel="noopener noreferrer">查看 GitHub 仓库 ↗</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p23-ir-lamp/blob/main/P23_IRLamp/P23_IRLamp.ino" target="_blank" rel="noopener noreferrer">读主程序</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p23-ir-lamp/archive/refs/heads/main.zip">下载工程 ZIP</a><a href="#start">返回总目录</a></div>
+<footer>接线与编译步骤见仓库首页。源码已通过编译检查，实验现象为预期结果。请在断电时核对底板引脚和驱动电路，首次烧录前备份原程序。</footer></article><article id="P24" hidden><div class="eyebrow">P24　/　扩展硬件</div>
+<h1>温度记录仪</h1><p>上电约 1～2 秒后写入首条记录，此后每分钟写一条。默认离线工作，用启动编号和本次开机秒数定位样本。填入 Wi-Fi 后，校时成功的记录还会带北京时间。</p>
+<small>主要器材　DS18B20、microSD 卡</small>
+<div class="route">读取温度 → 生成时间和状态字段 → 追加 CSV → 检查写卡结果</div>
+<h2>工作原理</h2>
+<ol>
+<li><strong>把测温和写卡分开</strong>　DS18B20 完成一次温度转换需要时间。<code>board::temperature()</code> 发出转换命令后先返回上一次读数，约 800 毫秒后再取回新结果、校验数据并启动下一次转换。等待期间主循环仍能处理联网和计时。</li>
+<li><strong>按开机时间安排记录</strong>　<code>nextLog</code> 依据 <code>esp_timer_get_time()</code> 计算下次记录时刻，间隔为 60 秒。联网校时只影响记录里的日期时间。若程序错过采样点，就跳到下一个时刻，避免拿一个新读数填满过去几分钟。</li>
+<li><strong>让缺失数据可以辨认</strong>　<code>recordSample()</code> 遇到无效读数会把温度列留空，并标记 <code>SENSOR_ERROR</code>，这样真实的零摄氏度仍能与测量失败区分。程序先把整行发到串口，再由 <code>appendCsv()</code> 尝试写卡。</li>
+</ol>
+<div class="box"><p><strong>动手验证</strong>　断电后只留核心板，不插卡、不接探头，按默认离线配置启动。串口应先显示带有 <code>SENSOR_ERROR</code> 的记录，再提示写卡失败。约一分钟后应再出现一行，启动编号相同，开机秒数增加约 60。</p></div>
+<div class="actions"><a href="https://github.com/yangzixuan736-commits/esp32-p24-temperature-logger" target="_blank" rel="noopener noreferrer">查看 GitHub 仓库 ↗</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p24-temperature-logger/blob/main/P24_TempLogger/P24_TempLogger.ino" target="_blank" rel="noopener noreferrer">读主程序</a>
+<a href="https://github.com/yangzixuan736-commits/esp32-p24-temperature-logger/archive/refs/heads/main.zip">下载工程 ZIP</a><a href="#start">返回总目录</a></div>
+<footer>接线与编译步骤见仓库首页。源码已通过编译检查，实验现象为预期结果。请在断电时核对底板引脚和驱动电路，首次烧录前备份原程序。</footer></article></section></main>
+<script>
+const query=document.getElementById('q'), items=[...document.querySelectorAll('nav a')], pages=[...document.querySelectorAll('article')];
+function filter(){
+  let n=0;
+  for(const a of items){a.hidden=!(a.textContent+a.dataset.find).toLowerCase().includes(query.value.trim().toLowerCase());if(!a.hidden)n++}
+  if(typeof document.getElementsByClassName==='function')Array.from(document.getElementsByClassName('entry')).forEach((row,i)=>row.hidden=items[i].hidden);
+  document.getElementById('empty').hidden=n!==0;
+}
+function show(){
+  const id=pages.some(p=>p.id===location.hash.slice(1))?location.hash.slice(1):'start';
+  for(const p of pages)p.hidden=p.id!==id;
+  for(const a of items){if(a.hash==='#'+id){a.setAttribute('aria-current','page');if(!a.hidden)a.scrollIntoView({block:'nearest'})}else a.removeAttribute('aria-current')}
+  document.title=document.getElementById(id).querySelector('h1').textContent+' · ESP32 原理手册';
+  window.scrollTo(0,0);
+}
+query.addEventListener('input',filter);
+query.addEventListener('keydown',e=>{if(e.key==='Enter')items.find(a=>!a.hidden)?.click()});
+window.addEventListener('hashchange',show);
+filter();show();
+</script></body></html>
